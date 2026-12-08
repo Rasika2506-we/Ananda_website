@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ananda | Heritage Bakery & Café</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond (Heritage Display) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sandstone: '#D4A359',
+            terracotta: '#A84A28',
+            sage: '#6B9080',
+            charcoal: '#232528',
+            parchment: '#F9F4EA',
+            parchmentDark: '#EFE6D5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'warm': '0 10px 30px -5px rgba(35, 37, 40, 0.08)',
+            'pin': '0 6px 15px rgba(35, 37, 40, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle heritage geometric border accent inspired by traditional Rajasthani fresco trim */
+    .heritage-border-top {
+      background-image: radial-gradient(circle at 12px 6px, #A84A28 2.5px, transparent 3px),
+                        radial-gradient(circle at 24px 10px, #D4A359 2px, transparent 2.5px);
+      background-size: 24px 14px;
+      background-repeat: repeat-x;
+    }
+
+    /* Custom subtle stone texture overlay */
+    .stone-pattern {
+      background-color: #232528;
+      background-image: radial-gradient(rgba(212, 163, 89, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Video Ken Burns slow pan effect for immersive virtual tour */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-1.5%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .animate-ken-burns {
+      animation: kenBurns 18s ease-in-out infinite;
+    }
+    .paused-animation {
+      animation-play-state: paused;
+    }
+
+    /* Sticky note tilt variations */
+    .note-tilt-1 { transform: rotate(-1.5deg); }
+    .note-tilt-2 { transform: rotate(1.2deg); }
+    .note-tilt-3 { transform: rotate(-0.8deg); }
+    .note-tilt-4 { transform: rotate(1.8deg); }
+  </style>
+</head>
+<body class="bg-parchment text-charcoal font-sans antialiased selection:bg-sandstone/30 selection:text-charcoal">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Decorative Heritage Trim -->
+  <div class="h-3.5 w-full heritage-border-top bg-parchmentDark border-b border-sandstone/30"></div>
+
+  <!-- 1. Responsive Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-sandstone/30 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Brand Mark: Clean Heritage Typography (No Image Logo) -->
+        <a href="#home" class="group flex flex-col items-start focus:outline-none">
+          <span class="font-serif text-3xl sm:text-4xl font-bold tracking-wide text-charcoal group-hover:text-terracotta transition-colors">
+            Ananda
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-terracotta font-semibold -mt-1">
+            Cafe & Patisserie • Jaisalmer
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+          <a href="#home" class="text-charcoal/85 hover:text-terracotta transition-colors py-2">Home</a>
+          <a href="#about" class="text-charcoal/85 hover:text-terracotta transition-colors py-2">About</a>
+          <a href="#menu" class="text-charcoal/85 hover:text-terracotta transition-colors py-2">Menu & Bakery</a>
+          <a href="#seating-tour" class="text-charcoal/85 hover:text-terracotta transition-colors py-2">Seating Tour</a>
+          <a href="#suggestion-box" class="text-charcoal/85 hover:text-terracotta transition-colors py-2">Suggestion Box</a>
+          <a href="#pre-book" class="ml-2 px-5 py-2.5 rounded-full bg-terracotta text-parchment font-semibold hover:bg-charcoal transition-all shadow-sm">
+            Pre-Book Table
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-sandstone/20 focus:outline-none">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-parchment border-b border-sandstone/30 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sandstone/20">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sandstone/20">About Us</a>
+      <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sandstone/20">Menu & Bakery</a>
+      <a href="#seating-tour" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sandstone/20">Seating Area Tour</a>
+      <a href="#suggestion-box" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sandstone/20">Suggestion Pinboard</a>
+      <a href="#pre-book" class="mobile-nav-link block px-4 py-3 mt-2 rounded-xl text-center text-base font-semibold bg-terracotta text-parchment">Pre-Book a Table</a>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section id="home" class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+    <!-- Subtle Ambient Background Accents -->
+    <div class="absolute top-10 left-0 w-72 h-72 bg-sandstone/15 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-10 right-0 w-80 h-80 bg-sage/15 rounded-full blur-3xl -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sandstone/20 border border-sandstone/40 text-terracotta text-xs font-semibold uppercase tracking-wider">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Near Madhuri Fancy Store, Jaisalmer</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.12]">
+            Decadent Cakes, Hot Momos & <span class="text-terracotta italic">Golden</span> Jaisalmer Heritage.
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Nestled behind warm golden sandstone walls and sage-green archways near Madhuri Fancy Store, <strong>Ananda Cafe & Patisserie</strong> blends bespoke patisserie creations with comforting Indian, Chinese, and café favorites.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#pre-book" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-terracotta text-parchment font-semibold text-sm sm:text-base hover:bg-charcoal transition-all shadow-warm flex items-center justify-center gap-2">
+              <i class="fa-regular fa-calendar-check"></i>
+              <span>Reserve Your Corner</span>
+            </a>
+            <a href="#menu" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-parchmentDark border border-sandstone/50 text-charcoal font-semibold text-sm sm:text-base hover:bg-sandstone/25 transition-all flex items-center justify-center gap-2">
+              <span>Explore Daily Bakes</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+
+          <!-- Quick Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sandstone/30 max-w-md mx-auto lg:mx-0">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-terracotta">48 Hrs</p>
+              <p class="text-xs text-charcoal/70">Custom Cake Notice</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-sage">Fresh</p>
+              <p class="text-xs text-charcoal/70">Momos, Indian & Wok</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Jaisalmer</p>
+              <p class="text-xs text-charcoal/70">Sandstone Lounge</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Archway Collage -->
+        <div class="lg:col-span-6">
+          <div class="relative max-w-lg mx-auto">
+            <!-- Decorative Outer Frame -->
+            <div class="rounded-t-[10rem] rounded-b-3xl p-3 bg-gradient-to-b from-sandstone/40 via-terracotta/20 to-sage/30 border border-sandstone/50 shadow-warm">
+              <div class="relative rounded-t-[9.2rem] rounded-b-2xl overflow-hidden aspect-[4/4.5] bg-charcoal">
+                <img 
+                  src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80" 
+                  onerror="this.src='https://placehold.co/800x900/D4A359/232528?text=Ananda+Cafe+%26+Patisserie'"
+                  alt="Signature chocolate ganache cake at Ananda Cafe & Patisserie" 
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/15 to-transparent"></div>
+                
+                <!-- Bottom Caption inside Arch -->
+                <div class="absolute bottom-5 left-5 right-5 text-parchment flex items-end justify-between gap-4">
+                  <div>
+                    <span class="text-xs uppercase tracking-widest text-sandstone font-semibold block">Signature Patisserie</span>
+                    <p class="font-serif text-xl sm:text-2xl font-semibold">Intense Ananda Cake & Cheesecakes</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-sage text-parchment text-xs font-semibold shrink-0">
+                    On Order
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Cafe Ambiance Badge -->
+            <div class="hidden sm:flex items-center gap-3 bg-parchment border border-sandstone/50 p-3.5 rounded-2xl shadow-warm absolute -bottom-5 -left-6 max-w-xs">
+              <div class="w-11 h-11 rounded-xl bg-sage/20 text-sage flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-mug-hot"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-charcoal">Ananda Cafe & Patisserie</p>
+                <p class="text-[11px] text-charcoal/70">Near Madhuri Fancy Store, Jaisalmer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. About Us Section -->
+  <section id="about" class="py-16 sm:py-24 bg-parchmentDark/65 border-y border-sandstone/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Architectural Story Cards -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="space-y-4 sm:space-y-6">
+            <div class="rounded-2xl overflow-hidden shadow-warm border border-sandstone/30 aspect-[4/5]">
+              <img 
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.src='https://placehold.co/600x750/6B9080/F9F4EA?text=Heritage+Cafe+Interior'"
+                alt="Warm heritage seating area with stone walls" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 rounded-2xl bg-sage text-parchment shadow-warm">
+              <i class="fa-solid fa-book-open text-sandstone text-xl mb-2"></i>
+              <h3 class="font-serif text-xl font-bold">Community Library</h3>
+              <p class="text-xs text-parchment/90 mt-1 leading-relaxed">
+                Borrow a book from our mint-painted bookshelf or leave a handwritten note on our wall pinboard.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4 sm:space-y-6 pt-6 sm:pt-10">
+            <div class="p-5 rounded-2xl bg-charcoal text-parchment shadow-warm border border-sandstone/30">
+              <i class="fa-solid fa-cake-candles text-sandstone text-xl mb-2"></i>
+              <h3 class="font-serif text-xl font-bold text-sandstone">Bespoke Patisserie</h3>
+              <p class="text-xs text-parchment/85 mt-1 leading-relaxed">
+                Handcrafted celebration cakes & cheesecakes prepared fresh on 48-hour advance order.
+              </p>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-warm border border-sandstone/30 aspect-[4/5]">
+              <img 
+                src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.src='https://placehold.co/600x750/A84A28/F9F4EA?text=Artisan+Patisserie'"
+                alt="Fresh patisserie creations at Ananda" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Narrative -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Our Story & Space • Jaisalmer</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+            Crafted in Golden Sandstone, Steeped in Warm Hospitality.
+          </h2>
+          <p class="text-charcoal/80 text-base leading-relaxed">
+            Located right near <strong>Madhuri Fancy Store in Jaisalmer</strong>, <strong>Ananda Cafe & Patisserie</strong>—meaning <em>bliss</em>—brings together indulgent custom cakes, silky cheesecakes, and comforting plates of steamed momos, North Indian curries, and sizzling Indo-Chinese favorites.
+          </p>
+          <p class="text-charcoal/80 text-base leading-relaxed">
+            Set behind rough-hewn Jaisalmeri stone walls with hand-painted fresco borders and restful sage-green seating, our café is your cozy retreat for celebration cake pickups, evening coffee, and family dinners.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-parchment border border-sandstone/40">
+              <span class="w-9 h-9 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </span>
+              <div>
+                <h4 class="font-bold text-sm text-charcoal">Signature Custom Cakes</h4>
+                <p class="text-xs text-charcoal/75 mt-0.5">Intense Ananda Cake, Ferrero Rocher, Biscoff & Nutella Cheesecakes.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-parchment border border-sandstone/40">
+              <span class="w-9 h-9 rounded-xl bg-sage/20 text-sage flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-bowl-food"></i>
+              </span>
+              <div>
+                <h4 class="font-bold text-sm text-charcoal">All-Day Café Kitchen</h4>
+                <p class="text-xs text-charcoal/75 mt-0.5">Hot momos, wood-fired pizza, Hakka noodles & classic Indian meals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Menu & Baking Items Showcase -->
+  <section id="menu" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Patisserie & All-Day Kitchen</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">
+          Signature Cakes & Café Menu
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/75">
+          Explore our made-to-order patisserie cakes (48 hours advance notice) alongside fresh momos, Indian, Chinese, wood-fired pizza, and shakes.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="menu-filters" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
+        <button data-category="all" class="menu-filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-charcoal text-parchment shadow-sm transition-all">
+          All Items
+        </button>
+        <button data-category="cakes" class="menu-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-parchmentDark text-charcoal hover:bg-sandstone/30 border border-sandstone/40 transition-all">
+          <i class="fa-solid fa-cake-candles mr-1.5 text-terracotta"></i>Signature Cakes
+        </button>
+        <button data-category="chinese" class="menu-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-parchmentDark text-charcoal hover:bg-sandstone/30 border border-sandstone/40 transition-all">
+          <i class="fa-solid fa-fire-flame-curved mr-1.5 text-terracotta"></i>Momos & Chinese
+        </button>
+        <button data-category="indian-pizza" class="menu-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-parchmentDark text-charcoal hover:bg-sandstone/30 border border-sandstone/40 transition-all">
+          <i class="fa-solid fa-pizza-slice mr-1.5 text-sage"></i>Indian & Pizza
+        </button>
+        <button data-category="beverages" class="menu-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-parchmentDark text-charcoal hover:bg-sandstone/30 border border-sandstone/40 transition-all">
+          <i class="fa-solid fa-mug-saucer mr-1.5 text-sage"></i>Shakes & Coffee
+        </button>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Populated dynamically via JS for smooth filtering -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Seating Area Showcase Section (Updated with Rattan & Wood Patisserie Lounge, Stone & Timber Counter Bar, and Jaisalmer Sandstone Heritage Hall) -->
+  <section id="seating-tour" class="py-16 sm:py-24 stone-pattern text-parchment relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-sandstone">Virtual Walkthrough</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-parchment">
+            Step Inside Ananda’s Seating Lounge
+          </h2>
+          <p class="text-sm sm:text-base text-parchment/75">
+            Explore our three distinct Jaisalmer café spaces—from woven rattan and hand-carved sandstone to live timber counter seating—before reserving your corner.
+          </p>
+        </div>
+
+        <!-- Ambient Tour Play Controls -->
+        <div class="flex items-center gap-3">
+          <button id="toggle-tour-play" class="px-5 py-2.5 rounded-full bg-sandstone text-charcoal font-semibold text-sm hover:bg-parchment transition-all flex items-center gap-2 shadow-md">
+            <i id="tour-play-icon" class="fa-solid fa-pause"></i>
+            <span id="tour-play-text">Pause Walkthrough</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Tour Player + 3 Seating Zones -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left: Interactive Visual Walkthrough Frame (8 cols) -->
+        <div class="lg:col-span-8">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-sandstone/40 bg-black aspect-[16/10] shadow-2xl group">
+            
+            <!-- High-Resolution Zone Visual Backdrop with Smooth Ken Burns Pan -->
+            <img id="tour-zone-backdrop" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" alt="Ananda Cafe Seating Zone" class="absolute inset-0 w-full h-full object-cover animate-ken-burns transition-opacity duration-700 opacity-95" />
+
+            <!-- Warm Lantern Vignette -->
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/25 to-charcoal/40"></div>
+
+            <!-- Top Status Bar -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal/85 backdrop-blur-md border border-sandstone/40 text-xs font-medium text-sandstone">
+                <span class="w-2 h-2 rounded-full bg-terracotta animate-ping"></span>
+                <span>Café Walkthrough • <strong id="tour-zone-tag">Rattan & Wood Patisserie Lounge</strong></span>
+              </div>
+              <span id="tour-zone-capacity" class="hidden sm:inline-block px-3 py-1 rounded-full bg-charcoal/75 text-parchment/90 text-xs border border-parchment/15">
+                2–4 Guests • Sunlit Patio & Bakes
+              </span>
+            </div>
+
+            <!-- Bottom Zone Caption & Progress Bar -->
+            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-7 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <h3 id="tour-zone-title" class="font-serif text-2xl sm:text-3xl font-bold text-parchment">
+                    Rattan & Wood Patisserie Lounge
+                  </h3>
+                  <p id="tour-zone-desc" class="text-xs sm:text-sm text-parchment/85 max-w-xl mt-1 leading-relaxed">
+                    Hand-woven cane and rattan chairs paired with warm teakwood tables beside our glass patisserie showcase—bathed in soft morning light and fresh pastry aromas.
+                  </p>
+                </div>
+                <a href="#pre-book" id="book-this-zone-btn" class="shrink-0 px-4 py-2.5 rounded-full bg-terracotta hover:bg-sandstone hover:text-charcoal text-parchment text-xs font-semibold transition-all text-center shadow">
+                  Book This Zone <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+
+              <!-- Zone Progress Bar -->
+              <div class="w-full h-1.5 bg-parchment/20 rounded-full overflow-hidden">
+                <div id="tour-progress-bar" class="h-full bg-sandstone w-1/3 transition-all duration-500 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3 Interactive Seating Highlights (4 cols) -->
+        <div class="lg:col-span-4 flex flex-col justify-between gap-4">
+          
+          <!-- Zone 1: Rattan & Wood Patisserie Lounge -->
+          <button type="button" data-zone="rattan" class="zone-card active text-left p-5 rounded-2xl bg-parchment/15 border-2 border-sandstone transition-all hover:bg-parchment/20">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-sandstone/25 text-sandstone text-[11px] font-bold uppercase tracking-wider">Zone 01</span>
+              <span class="text-xs text-parchment/75"><i class="fa-solid fa-user-group mr-1"></i>2–4 Guests</span>
+            </div>
+            <h4 class="font-serif text-xl font-bold text-parchment">Rattan & Wood Patisserie Lounge</h4>
+            <p class="text-xs text-parchment/75 mt-1 leading-relaxed">
+              Woven cane chairs, warm teak tables, and soft natural light right beside our signature cake & cheesecake counter.
+            </p>
+          </button>
+
+          <!-- Zone 2: Stone & Timber Counter Bar -->
+          <button type="button" data-zone="counter" class="zone-card text-left p-5 rounded-2xl bg-parchment/5 border border-parchment/15 transition-all hover:bg-parchment/15">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-sage/30 text-sage text-[11px] font-bold uppercase tracking-wider">Zone 02</span>
+              <span class="text-xs text-parchment/75"><i class="fa-solid fa-mug-hot mr-1"></i>1–3 Guests</span>
+            </div>
+            <h4 class="font-serif text-xl font-bold text-parchment">Stone & Timber Counter Bar</h4>
+            <p class="text-xs text-parchment/75 mt-1 leading-relaxed">
+              Live-edge timber bar stools set against dressed stone walls with front-row views of espresso pours and warm bakes.
+            </p>
+          </button>
+
+          <!-- Zone 3: Jaisalmer Sandstone Heritage Hall -->
+          <button type="button" data-zone="heritage" class="zone-card text-left p-5 rounded-2xl bg-parchment/5 border border-parchment/15 transition-all hover:bg-parchment/15">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-terracotta/30 text-sandstone text-[11px] font-bold uppercase tracking-wider">Zone 03</span>
+              <span class="text-xs text-parchment/75"><i class="fa-solid fa-landmark mr-1"></i>4–8 Guests</span>
+            </div>
+            <h4 class="font-serif text-xl font-bold text-parchment">Jaisalmer Sandstone Heritage Hall</h4>
+            <p class="text-xs text-parchment/75 mt-1 leading-relaxed">
+              Carved golden Jaisalmeri sandstone arches, hand-painted fresco borders, and brass lanterns for unhurried gatherings.
+            </p>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Interactive Pre-Booking Calendar Section -->
+  <section id="pre-book" class="py-16 sm:py-24 bg-parchmentDark/60 border-b border-sandstone/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Plan Your Visit • Jaisalmer</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">
+          Table & Custom Cake Pre-Booking Calendar
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/75">
+          Reserve your table at <strong>Ananda Cafe & Patisserie (Near Madhuri Fancy Store, Jaisalmer)</strong> or place a 48-hour advance order for our signature celebration cakes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Visual Monthly Calendar Widget (6 cols) -->
+        <div class="lg:col-span-6 bg-parchment rounded-3xl p-6 sm:p-8 border border-sandstone/40 shadow-warm">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 id="calendar-month-year" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">December 2026</h3>
+              <p class="text-xs text-charcoal/65 mt-0.5">Tap an available date to choose your slot</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="prev-month-btn" type="button" aria-label="Previous Month" class="w-10 h-10 rounded-full border border-sandstone/50 flex items-center justify-center text-charcoal hover:bg-sandstone/20 transition-colors">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+              </button>
+              <button id="next-month-btn" type="button" aria-label="Next Month" class="w-10 h-10 rounded-full border border-sandstone/50 flex items-center justify-center text-charcoal hover:bg-sandstone/20 transition-colors">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekday Labels -->
+          <div class="grid grid-cols-7 text-center text-xs font-bold uppercase tracking-wider text-charcoal/60 mb-3">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+          </div>
+
+          <!-- Calendar Days Grid -->
+          <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+            <!-- Dynamically generated via JS -->
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-sandstone/30 text-xs text-charcoal/75">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-terracotta inline-block"></span>
+              <span>Selected Date</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-sage/30 border border-sage inline-block"></span>
+              <span>Available</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-charcoal/15 inline-block"></span>
+              <span>Past / Full</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Booking Details Form (6 cols) -->
+        <div class="lg:col-span-6 bg-parchment rounded-3xl p-6 sm:p-8 border border-sandstone/40 shadow-warm">
+          <form id="booking-form" class="space-y-5">
+            <div class="flex items-center justify-between pb-4 border-b border-sandstone/30">
+              <div>
+                <span class="text-xs uppercase tracking-wider font-bold text-sage">Reservation Summary</span>
+                <p id="selected-date-display" class="font-serif text-xl sm:text-2xl font-bold text-charcoal mt-0.5">
+                  Select a date on the calendar
+                </p>
+              </div>
+              <span class="w-11 h-11 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-lg">
+                <i class="fa-regular fa-calendar"></i>
+              </span>
+            </div>
+
+            <!-- Time Slots -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-2">1. Select Time Slot</label>
+              <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <button type="button" data-time="08:30 AM" class="time-slot-btn py-2.5 px-3 rounded-xl border border-sandstone/50 text-xs font-semibold text-charcoal hover:bg-sandstone/20 transition-all">08:30 AM (Breakfast)</button>
+                <button type="button" data-time="11:00 AM" class="time-slot-btn active py-2.5 px-3 rounded-xl border border-terracotta bg-terracotta text-parchment text-xs font-semibold transition-all">11:00 AM (Brunch)</button>
+                <button type="button" data-time="01:30 PM" class="time-slot-btn py-2.5 px-3 rounded-xl border border-sandstone/50 text-xs font-semibold text-charcoal hover:bg-sandstone/20 transition-all">01:30 PM (Lunch)</button>
+                <button type="button" data-time="04:30 PM" class="time-slot-btn py-2.5 px-3 rounded-xl border border-sandstone/50 text-xs font-semibold text-charcoal hover:bg-sandstone/20 transition-all">04:30 PM (High Tea)</button>
+                <button type="button" data-time="07:00 PM" class="time-slot-btn py-2.5 px-3 rounded-xl border border-sandstone/50 text-xs font-semibold text-charcoal hover:bg-sandstone/20 transition-all">07:00 PM (Evening)</button>
+                <button type="button" data-time="08:30 PM" class="time-slot-btn py-2.5 px-3 rounded-xl border border-sandstone/50 text-xs font-semibold text-charcoal hover:bg-sandstone/20 transition-all">08:30 PM (Late Bake)</button>
+              </div>
+            </div>
+
+            <!-- Party Size & Seating Preference -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="booking-guests" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">2. Party Size</label>
+                <select id="booking-guests" class="w-full px-4 py-3 rounded-xl bg-parchmentDark/60 border border-sandstone/50 text-sm font-medium text-charcoal focus:outline-none focus:border-terracotta">
+                  <option value="1 Guest">1 Guest (Solo Reading)</option>
+                  <option value="2 Guests" selected>2 Guests (Table for Two)</option>
+                  <option value="4 Guests">4 Guests (Family / Friends)</option>
+                  <option value="6+ Guests">6+ Guests (Heritage Hall)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="booking-zone" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">3. Seating Preference</label>
+                <select id="booking-zone" class="w-full px-4 py-3 rounded-xl bg-parchmentDark/60 border border-sandstone/50 text-sm font-medium text-charcoal focus:outline-none focus:border-terracotta">
+                  <option value="Rattan & Wood Patisserie Lounge">Rattan & Wood Patisserie Lounge</option>
+                  <option value="Stone & Timber Counter Bar">Stone & Timber Counter Bar</option>
+                  <option value="Jaisalmer Sandstone Heritage Hall">Jaisalmer Sandstone Heritage Hall</option>
+                  <option value="Bakery Pre-Order Pickup">Bakery Pre-Order Pickup</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Guest Name & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="booking-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">Your Name *</label>
+                <input type="text" id="booking-name" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3 rounded-xl bg-parchmentDark/60 border border-sandstone/50 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-terracotta" />
+              </div>
+              <div>
+                <label for="booking-phone" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">Phone / WhatsApp *</label>
+                <input type="tel" id="booking-phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-parchmentDark/60 border border-sandstone/50 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-terracotta" />
+              </div>
+            </div>
+
+            <!-- Optional Pre-Order Note -->
+            <div>
+              <label for="booking-notes" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">Pre-Order Cakes / Food or Special Requests</label>
+              <input type="text" id="booking-notes" placeholder="e.g., 1 Intense Ananda Cake (2 days advance) & Steamed Momos" class="w-full px-4 py-3 rounded-xl bg-parchmentDark/60 border border-sandstone/50 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-terracotta hover:bg-charcoal text-parchment font-semibold text-sm sm:text-base transition-all shadow-warm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>Confirm Pre-Booking</span>
+            </button>
+          </form>
+
+          <!-- Instant Booking Confirmation Card (Hidden until submitted) -->
+          <div id="booking-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-sage/15 border border-sage text-charcoal space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sage">
+                <i class="fa-solid fa-circle-check"></i> Reservation Confirmed
+              </span>
+              <span id="booking-ref-code" class="text-xs font-mono font-bold bg-parchment px-2.5 py-1 rounded-md border border-sage/40">#AND-409</span>
+            </div>
+            <p id="booking-confirm-text" class="text-sm font-medium text-charcoal leading-relaxed"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Interactive Suggestion Box (Community Pinboard) -->
+  <section id="suggestion-box" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Our Sandstone Pinboard</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">
+          The Ananda Suggestion Box
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/75">
+          Just like the handwritten sticky-note board on our sandstone wall, pin your recipe wishes, book recommendations, or café feedback below!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Suggestion Form (5 cols) -->
+        <div class="lg:col-span-5 bg-parchmentDark rounded-3xl p-6 sm:p-8 border border-sandstone/50 shadow-warm">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-full bg-terracotta text-parchment flex items-center justify-center">
+              <i class="fa-solid fa-thumbtack"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-charcoal">Pin a Note to the Wall</h3>
+              <p class="text-xs text-charcoal/70">Your note appears live on our board</p>
+            </div>
+          </div>
+
+          <form id="suggestion-form" class="space-y-4">
+            <div>
+              <label for="note-author" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">Your Name or Nickname</label>
+              <input type="text" id="note-author" required maxlength="30" placeholder="e.g., Meera K." class="w-full px-4 py-3 rounded-xl bg-parchment border border-sandstone/50 text-sm text-charcoal focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div>
+              <label for="note-category" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">Note Topic</label>
+              <select id="note-category" class="w-full px-4 py-3 rounded-xl bg-parchment border border-sandstone/50 text-sm font-medium text-charcoal focus:outline-none focus:border-terracotta">
+                <option value="Bake Wish">Bake & Pastry Wish</option>
+                <option value="Cafe Love">Café Memory / Love</option>
+                <option value="Menu Idea">New Beverage / Menu Idea</option>
+                <option value="Book Tip">Bookshelf Recommendation</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">Choose Paper Color</label>
+              <div class="flex items-center gap-3" id="note-color-picker">
+                <button type="button" data-color="bg-[#F6E3BA]" class="color-swatch active w-8 h-8 rounded-full bg-[#F6E3BA] border-2 border-charcoal shadow-sm" aria-label="Sandstone Cream"></button>
+                <button type="button" data-color="bg-[#D8E6DF]" class="color-swatch w-8 h-8 rounded-full bg-[#D8E6DF] border-2 border-transparent shadow-sm" aria-label="Sage Mint"></button>
+                <button type="button" data-color="bg-[#F4D5C6]" class="color-swatch w-8 h-8 rounded-full bg-[#F4D5C6] border-2 border-transparent shadow-sm" aria-label="Terracotta Blush"></button>
+                <button type="button" data-color="bg-[#FFFDF7]" class="color-swatch w-8 h-8 rounded-full bg-[#FFFDF7] border-2 border-transparent shadow-sm" aria-label="Parchment White"></button>
+              </div>
+            </div>
+
+            <div>
+              <label for="note-message" class="block text-xs font-bold uppercase tracking-wider text-charcoal/80 mb-1.5">Your Suggestion or Note *</label>
+              <textarea id="note-message" rows="3" required maxlength="160" placeholder="Write your suggestion for our bakers or café team..." class="w-full px-4 py-3 rounded-xl bg-parchment border border-sandstone/50 text-sm text-charcoal focus:outline-none focus:border-terracotta resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-sage hover:bg-charcoal text-parchment font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Pin Note to Board</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Visual Cork & Sandstone Pinboard (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl p-6 sm:p-8 bg-[#C4934B]/25 border-4 border-sandstone/60 shadow-inner min-h-[430px]">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-sandstone/40">
+              <span class="text-xs font-bold uppercase tracking-widest text-charcoal/75">
+                <i class="fa-solid fa-note-sticky text-terracotta mr-1.5"></i> Guest Notes & Ideas
+              </span>
+              <span id="notes-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-parchment text-charcoal border border-sandstone/40">
+                4 Notes Pinned
+              </span>
+            </div>
+
+            <!-- Grid of Pinned Notes -->
+            <div id="pinboard-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Populated and updated live via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="bg-charcoal text-parchment pt-16 pb-10 border-t-4 border-terracotta">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-parchment/15">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div>
+            <span class="font-serif text-4xl font-bold text-sandstone tracking-wide block">Ananda</span>
+            <span class="text-[10px] uppercase tracking-[0.28em] text-parchment/70 font-semibold">Cafe & Patisserie • Jaisalmer</span>
+          </div>
+          <p class="text-sm text-parchment/75 leading-relaxed">
+            Bespoke signature cakes, cheesecakes, momos, Indian & Chinese classics, and artisanal coffee served inside a warm Jaisalmeri sandstone sanctuary.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#seating-tour" aria-label="Instagram" class="w-9 h-9 rounded-full bg-parchment/10 hover:bg-terracotta flex items-center justify-center text-parchment transition-colors">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#menu" aria-label="Facebook" class="w-9 h-9 rounded-full bg-parchment/10 hover:bg-terracotta flex items-center justify-center text-parchment transition-colors">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#pre-book" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-parchment/10 hover:bg-sage flex items-center justify-center text-parchment transition-colors">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-xl font-bold text-sandstone">Visit Our Sanctuary</h4>
+          <p class="text-sm text-parchment/80 leading-relaxed flex items-start gap-2.5">
+            <i class="fa-solid fa-location-dot text-terracotta mt-1"></i>
+            <span>Ananda Cafe & Patisserie, Near Madhuri Fancy Store, Jaisalmer, Rajasthan</span>
+          </p>
+          <p class="text-xs text-sage font-medium">
+            <i class="fa-solid fa-cake-candles mr-1.5"></i> Custom cakes accepted on 48 hrs advance order
+          </p>
+        </div>
+
+        <!-- Opening Hours -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-xl font-bold text-sandstone">Bakery & Café Hours</h4>
+          <ul class="text-sm text-parchment/80 space-y-2">
+            <li class="flex justify-between">
+              <span>Tue – Fri:</span>
+              <span class="font-semibold text-parchment">7:30 AM – 9:30 PM</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Sat – Sun:</span>
+              <span class="font-semibold text-parchment">7:30 AM – 10:30 PM</span>
+            </li>
+            <li class="flex justify-between text-sandstone/90">
+              <span>Monday:</span>
+              <span>Oven Rest Day (Closed)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact & Quick Links -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-xl font-bold text-sandstone">Get in Touch</h4>
+          <p class="text-sm text-parchment/80 flex items-center gap-2.5">
+            <i class="fa-solid fa-phone text-terracotta"></i>
+            <span>+91 141 256 8920</span>
+          </p>
+          <p class="text-sm text-parchment/80 flex items-center gap-2.5">
+            <i class="fa-solid fa-envelope text-terracotta"></i>
+            <span>hello@anandabakery.in</span>
+          </p>
+          <div class="pt-2">
+            <a href="#pre-book" class="inline-block px-5 py-2 rounded-full border border-sandstone text-sandstone hover:bg-sandstone hover:text-charcoal text-xs font-semibold transition-all">
+              Pre-Book for Weekend Brunch
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-parchment/60">
+        <p>© 2026 Ananda Cafe & Patisserie, Jaisalmer. All rights reserved.</p>
+        <p>Near Madhuri Fancy Store, Jaisalmer • Baked & cooked fresh daily.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* -----------------------------------------------------------
+       * 1. Toast Notification Helper (Replaces browser alert())
+       * --------------------------------------------------------- */
+      function showToast(title, message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const accentColor = type === 'success' ? 'border-sage bg-parchment' : 'border-terracotta bg-parchment';
+        const iconClass = type === 'success' ? 'fa-circle-check text-sage' : 'fa-circle-exclamation text-terracotta';
+
+        toast.className = `pointer-events-auto p-4 rounded-2xl border-l-4 ${accentColor} shadow-xl flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0`;
+        toast.innerHTML = `
+          <i class="fa-solid ${iconClass} text-lg mt-0.5"></i>
+          <div class="flex-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-charcoal">${title}</p>
+            <p class="text-xs text-charcoal/80 mt-0.5 leading-relaxed">${message}</p>
+          </div>
+          <button type="button" class="text-charcoal/40 hover:text-charcoal text-xs" onclick="this.parentElement.remove()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        `;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 4500);
+      }
+
+      /* -----------------------------------------------------------
+       * 2. Mobile Navigation Toggle
+       * --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
+        });
+      });
+
+      /* -----------------------------------------------------------
+       * 3. Menu & Baking Items Filtering + Pre-Order Quick Add
+       * --------------------------------------------------------- */
+      const menuItems = [
+        // 1. Signature Custom Cakes (48 hrs / 2 days advance notice)
+        {
+          id: 1,
+          name: 'Intense Ananda Cake',
+          category: 'cakes',
+          tag: '2 Days Advance Notice',
+          badgeText: 'Signature Order',
+          advanceNotice: true,
+          price: '₹1,150',
+          desc: 'Layers of rich chocolate sponge and silky mousse, crowned with a glossy nutty glaze and decadent ganache.',
+          img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 2,
+          name: 'Ferrero Rocher Cake',
+          category: 'cakes',
+          tag: '48 Hrs Advance Order',
+          badgeText: 'Customer Favorite',
+          advanceNotice: true,
+          price: '₹1,350',
+          desc: 'Nutella, roasted hazelnuts, and real Ferrero Rochers folded into a rich chocolate cake. Elegant, smooth, and irresistibly decadent!',
+          img: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 3,
+          name: 'Nutella Cheesecake',
+          category: 'cakes',
+          tag: '48 Hrs Advance Order',
+          badgeText: 'Cravings Considered',
+          advanceNotice: true,
+          price: '₹1,250',
+          desc: 'Silky Nutella swirls, buttery hazelnut charm, and a creamy cheesecake on a crisp biscuit base that melts like a dream!',
+          img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 4,
+          name: 'Banoffee Cake',
+          category: 'cakes',
+          tag: 'Made Fresh • 48 Hrs Notice',
+          badgeText: 'Toffee & Banana',
+          advanceNotice: true,
+          price: '₹1,050',
+          desc: 'Vanilla sponge meets ribbons of rich toffee and fresh bananas, bringing comfort and sophistication together in one slice.',
+          img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 5,
+          name: 'OG Biscoff Cheesecake',
+          category: 'cakes',
+          tag: '48 Hrs Notice Please',
+          badgeText: 'Lotus Biscoff',
+          advanceNotice: true,
+          price: '₹1,300',
+          desc: 'Silky cheesecake swirled with the caramelized charm of Lotus Biscoff, a heavenly melt on your palate!',
+          img: 'https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 6,
+          name: 'Midnight Mousse Cake',
+          category: 'cakes',
+          tag: '2 Days Advance Order',
+          badgeText: 'Vintage Elegance',
+          advanceNotice: true,
+          price: '₹1,180',
+          desc: 'Silky dark chocolate mousse and rich sponge, dressed in timeless vintage piped ganache elegance.',
+          img: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // 2. Cafe Beverages & Shakes
+        {
+          id: 7,
+          name: 'Loaded Chocolate Milkshake',
+          category: 'beverages',
+          tag: 'Tall Glass Special',
+          badgeText: 'Chilled & Creamy',
+          advanceNotice: false,
+          price: '₹210',
+          desc: 'Thick chocolate milkshake in a tall glass topped with whipped cream, dark chocolate chunks, and rich fudge drip.',
+          img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 8,
+          name: 'Artisanal Cappuccino / Latte',
+          category: 'beverages',
+          tag: 'Freshly Brewed',
+          badgeText: 'Rosetta Latte Art',
+          advanceNotice: false,
+          price: '₹160',
+          desc: 'Velvety double-shot espresso folded with silky micro-foamed milk and handcrafted rosetta latte art.',
+          img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 9,
+          name: 'Masala Chai & Jaisalmeri Saffron Kahwa',
+          category: 'beverages',
+          tag: 'Heritage Brew',
+          badgeText: 'Served Hot',
+          advanceNotice: false,
+          price: '₹130',
+          desc: 'Aromatic cardamom-ginger masala chai or golden Kashmiri saffron kahwa infused with crushed almonds and rose petals.',
+          img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // 3. Momos & Chinese Classics
+        {
+          id: 10,
+          name: 'Steamed & Pan-Fried Darjeeling Momos',
+          category: 'chinese',
+          tag: 'Veg / Paneer / Cheese Corn',
+          badgeText: 'Steamed or Pan-Fried',
+          advanceNotice: false,
+          price: '₹150',
+          desc: 'Delicate hand-pleated dumplings stuffed with spiced vegetables, cottage cheese, or sweet corn, served with fiery red garlic chutney.',
+          img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 11,
+          name: 'Kurkure Crunchy Momos',
+          category: 'chinese',
+          tag: 'Crispy Bestseller',
+          badgeText: 'Crunchy & Spicy',
+          advanceNotice: false,
+          price: '₹180',
+          desc: 'Golden crumb-coated crispy fried momos tossed in peri-peri seasoning and served with mint mayo and Schezwan dip.',
+          img: 'https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 12,
+          name: 'Crispy Veg Spring Rolls',
+          category: 'chinese',
+          tag: 'Golden & Crisp',
+          badgeText: 'Served Hot',
+          advanceNotice: false,
+          price: '₹170',
+          desc: 'Crunchy golden-fried pastry rolls filled with wok-tossed julienned vegetables, served over fresh greens with sweet chili dip.',
+          img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 13,
+          name: 'Hakka Noodles & Veg Manchurian Gravy',
+          category: 'chinese',
+          tag: 'Indo-Chinese Combo',
+          badgeText: 'Wok Tossed',
+          advanceNotice: false,
+          price: '₹240',
+          desc: 'Smoky wok-tossed Hakka noodles paired with juicy vegetable Manchurian dumplings simmered in a rich garlic-soy gravy.',
+          img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 14,
+          name: 'Chilli Paneer Dry',
+          category: 'chinese',
+          tag: 'Sizzling Starter',
+          badgeText: 'Wok Special',
+          advanceNotice: false,
+          price: '₹230',
+          desc: 'Crisp cottage cheese cubes tossed with bell peppers, spring onions, green chilies, and tangy soy-garlic glaze.',
+          img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80'
+        },
+
+        // 4. Indian & Pizza Classics
+        {
+          id: 15,
+          name: 'Wood-Fired Margherita & Cheese Pizza',
+          category: 'indian-pizza',
+          tag: 'Freshly Baked',
+          badgeText: 'Cheesy Classic',
+          advanceNotice: false,
+          price: '₹280',
+          desc: 'Golden crisp hand-stretched crust layered with tangy San Marzano tomato sauce, bubbling mozzarella cheese, and aromatic Italian herbs.',
+          img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 16,
+          name: 'Paneer Tikka Masala with Butter Naan',
+          category: 'indian-pizza',
+          tag: 'North Indian Classic',
+          badgeText: 'Chef Special',
+          advanceNotice: false,
+          price: '₹290',
+          desc: 'Char-grilled spiced paneer tikka simmered in velvety tomato-cashew makhani gravy, served with two warm butter naans.',
+          img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 17,
+          name: 'Dal Makhani & Jeera Rice',
+          category: 'indian-pizza',
+          tag: 'Hearty Comfort Meal',
+          badgeText: 'Slow Simmered',
+          advanceNotice: false,
+          price: '₹250',
+          desc: 'Creamy overnight-simmered black lentils finished with white butter, served alongside fragrant cumin-tempered basmati rice.',
+          img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80'
+        }
+      ];
+
+      const menuGrid = document.getElementById('menu-grid');
+      const filterBtns = document.querySelectorAll('.menu-filter-btn');
+
+      function renderMenu(category = 'all') {
+        const filtered = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+        menuGrid.innerHTML = filtered.map(item => `
+          <article class="group bg-parchmentDark/50 rounded-3xl overflow-hidden border border-sandstone/40 shadow-warm hover:border-terracotta/60 transition-all flex flex-col">
+            <div class="relative aspect-[16/11] overflow-hidden bg-charcoal">
+              <img 
+                src="${item.img}" 
+                onerror="this.src='https://placehold.co/600x420/D4A359/232528?text=${encodeURIComponent(item.name)}'"
+                alt="${item.name}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full ${item.advanceNotice ? 'bg-terracotta text-parchment' : 'bg-charcoal/85 text-sandstone'} backdrop-blur-sm text-[11px] font-semibold shadow-sm">
+                ${item.advanceNotice ? '<i class="fa-regular fa-clock mr-1"></i>' : ''}${item.tag}
+              </span>
+              <span class="absolute bottom-3.5 right-3.5 px-3.5 py-1 rounded-full bg-parchment text-charcoal font-serif text-lg font-bold shadow">
+                ${item.price}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal group-hover:text-terracotta transition-colors">
+                  ${item.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-charcoal/75 mt-1.5 leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+              <div class="pt-2 border-t border-sandstone/30 flex items-center justify-between">
+                <span class="text-[11px] uppercase tracking-wider font-semibold ${item.advanceNotice ? 'text-terracotta' : 'text-sage'}">
+                  <i class="fa-solid ${item.advanceNotice ? 'fa-calendar-day' : 'fa-check'} mr-1"></i>${item.badgeText}
+                </span>
+                <button type="button" onclick="addBakeToBooking('${item.name.replace(/'/g, "\'")}', ${item.advanceNotice})" class="text-xs font-bold text-terracotta hover:text-charcoal flex items-center gap-1.5 transition-colors">
+                  <i class="fa-solid fa-plus-circle"></i> Add to Pre-Order
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      window.addBakeToBooking = function(itemName, isAdvanceOrder = false) {
+        const notesInput = document.getElementById('booking-notes');
+        const current = notesInput.value.trim();
+        const label = isAdvanceOrder ? `1x ${itemName} (48h Advance Order)` : `1x ${itemName}`;
+        notesInput.value = current ? `${current}, ${label}` : label;
+
+        if (isAdvanceOrder) {
+          showToast(
+            'Added Custom Cake (48h Notice)',
+            `"${itemName}" added! Please choose a date at least 2 days (48 hours) ahead on the calendar below.`
+          );
+        } else {
+          showToast('Added to Pre-Order Note', `"${itemName}" was added to your booking request below.`);
+        }
+        document.getElementById('pre-book').scrollIntoView({ behavior: 'smooth' });
+      };
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-charcoal', 'text-parchment');
+            b.classList.add('bg-parchmentDark', 'text-charcoal');
+          });
+          btn.classList.remove('bg-parchmentDark', 'text-charcoal');
+          btn.classList.add('bg-charcoal', 'text-parchment');
+          renderMenu(btn.dataset.category);
+        });
+      });
+
+      renderMenu('all');
+
+      /* -----------------------------------------------------------
+       * 4. Seating Area Walkthrough Controls (Updated Zones)
+       * --------------------------------------------------------- */
+      const seatingZones = {
+        rattan: {
+          tag: 'Rattan & Wood Patisserie Lounge',
+          capacity: '2–4 Guests • Sunlit Patio & Bakes',
+          title: 'Rattan & Wood Patisserie Lounge',
+          desc: 'Hand-woven cane and rattan chairs paired with warm teakwood tables beside our glass patisserie showcase—bathed in soft morning light and fresh pastry aromas.',
+          img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80',
+          progress: '33%',
+          selectValue: 'Rattan & Wood Patisserie Lounge'
+        },
+        counter: {
+          tag: 'Stone & Timber Counter Bar',
+          capacity: '1–3 Guests • Espresso & Live Bake View',
+          title: 'Stone & Timber Counter Bar',
+          desc: 'Live-edge timber bar seating anchored against rough-dressed stone walls, offering front-row views of espresso pours, chai infusions, and fresh oven trays.',
+          img: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1200&q=80',
+          progress: '66%',
+          selectValue: 'Stone & Timber Counter Bar'
+        },
+        heritage: {
+          tag: 'Jaisalmer Sandstone Heritage Hall',
+          capacity: '4–8 Guests • Carved Arches & Lanterns',
+          title: 'Jaisalmer Sandstone Heritage Hall',
+          desc: 'Golden Jaisalmeri sandstone walls, hand-painted Rajasthani fresco borders, and warm brass lanterns framing spacious tables for family feasts and evening gatherings.',
+          img: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80',
+          progress: '100%',
+          selectValue: 'Jaisalmer Sandstone Heritage Hall'
+        }
+      };
+
+      const zoneCards = document.querySelectorAll('.zone-card');
+      const tourBackdrop = document.getElementById('tour-zone-backdrop');
+      const tourZoneTag = document.getElementById('tour-zone-tag');
+      const tourZoneCapacity = document.getElementById('tour-zone-capacity');
+      const tourZoneTitle = document.getElementById('tour-zone-title');
+      const tourZoneDesc = document.getElementById('tour-zone-desc');
+      const tourProgressBar = document.getElementById('tour-progress-bar');
+      const bookThisZoneBtn = document.getElementById('book-this-zone-btn');
+      const bookingZoneSelect = document.getElementById('booking-zone');
+
+      let activeZoneKey = 'rattan';
+
+      function switchSeatingZone(key) {
+        activeZoneKey = key;
+        const data = seatingZones[key];
+        tourBackdrop.style.opacity = '0.35';
+        setTimeout(() => {
+          tourBackdrop.src = data.img;
+          tourBackdrop.style.opacity = '0.95';
+        }, 200);
+
+        tourZoneTag.textContent = data.tag;
+        if (tourZoneCapacity) tourZoneCapacity.textContent = data.capacity;
+        tourZoneTitle.textContent = data.title;
+        tourZoneDesc.textContent = data.desc;
+        tourProgressBar.style.width = data.progress;
+
+        zoneCards.forEach(card => {
+          if (card.dataset.zone === key) {
+            card.classList.add('border-2', 'border-sandstone', 'bg-parchment/15');
+            card.classList.remove('border', 'border-parchment/15', 'bg-parchment/5');
+          } else {
+            card.classList.remove('border-2', 'border-sandstone', 'bg-parchment/15');
+            card.classList.add('border', 'border-parchment/15', 'bg-parchment/5');
+          }
+        });
+      }
+
+      zoneCards.forEach(card => {
+        card.addEventListener('click', () => switchSeatingZone(card.dataset.zone));
+      });
+
+      bookThisZoneBtn.addEventListener('click', () => {
+        bookingZoneSelect.value = seatingZones[activeZoneKey].selectValue;
+      });
+
+      // Play / Pause Walkthrough Animation
+      const toggleTourPlay = document.getElementById('toggle-tour-play');
+      const tourPlayIcon = document.getElementById('tour-play-icon');
+      const tourPlayText = document.getElementById('tour-play-text');
+      let isPlaying = true;
+
+      toggleTourPlay.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          tourBackdrop.classList.remove('paused-animation');
+          tourPlayIcon.className = 'fa-solid fa-pause';
+          tourPlayText.textContent = 'Pause Walkthrough';
+        } else {
+          tourBackdrop.classList.add('paused-animation');
+          tourPlayIcon.className = 'fa-solid fa-play';
+          tourPlayText.textContent = 'Resume Walkthrough';
+        }
+      });
+
+      /* -----------------------------------------------------------
+       * 5. Interactive Monthly Pre-Booking Calendar
+       * --------------------------------------------------------- */
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+
+      // Initialize calendar to current date (Dec 2026)
+      const today = new Date();
+      let currentMonth = today.getMonth();
+      let currentYear = today.getFullYear();
+      let selectedDate = new Date(currentYear, currentMonth, today.getDate());
+      let selectedTime = '11:00 AM';
+
+      const monthYearLabel = document.getElementById('calendar-month-year');
+      const daysGrid = document.getElementById('calendar-days-grid');
+      const selectedDateDisplay = document.getElementById('selected-date-display');
+
+      function formatReadableDate(dateObj) {
+        return dateObj.toLocaleDateString('en-IN', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      function renderCalendar() {
+        monthYearLabel.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+        daysGrid.innerHTML = '';
+
+        const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+        // Empty slots before first day
+        for (let i = 0; i < firstDayOfMonth; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'h-10 sm:h-11';
+          daysGrid.appendChild(emptyCell);
+        }
+
+        const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(currentYear, currentMonth, day);
+          const isPast = cellDate < todayMidnight;
+          const isMonday = cellDate.getDay() === 1; // Bakery closed Mondays
+          const isSelected = selectedDate &&
+            cellDate.getDate() === selectedDate.getDate() &&
+            cellDate.getMonth() === selectedDate.getMonth() &&
+            cellDate.getFullYear() === selectedDate.getFullYear();
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = day;
+
+          if (isPast || isMonday) {
+            btn.disabled = true;
+            btn.title = isMonday ? 'Closed on Mondays (Oven Rest Day)' : 'Past Date';
+            btn.className = 'h-10 sm:h-11 rounded-xl text-xs sm:text-sm font-medium text-charcoal/30 bg-charcoal/5 cursor-not-allowed';
+          } else if (isSelected) {
+            btn.className = 'h-10 sm:h-11 rounded-xl text-xs sm:text-sm font-bold bg-terracotta text-parchment shadow-md scale-105 transition-all';
+          } else {
+            btn.className = 'h-10 sm:h-11 rounded-xl text-xs sm:text-sm font-semibold text-charcoal bg-sage/15 border border-sage/35 hover:bg-sandstone/35 transition-all';
+            btn.addEventListener('click', () => {
+              selectedDate = cellDate;
+              selectedDateDisplay.textContent = `${formatReadableDate(selectedDate)} • ${selectedTime}`;
+              renderCalendar();
+            });
+          }
+
+          daysGrid.appendChild(btn);
+        }
+
+        if (selectedDate) {
+          selectedDateDisplay.textContent = `${formatReadableDate(selectedDate)} • ${selectedTime}`;
+        }
+      }
+
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        renderCalendar();
+      });
+
+      // Time slot selection
+      document.querySelectorAll('.time-slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.time-slot-btn').forEach(b => {
+            b.classList.remove('bg-terracotta', 'text-parchment', 'border-terracotta');
+            b.classList.add('border-sandstone/50', 'text-charcoal');
+          });
+          btn.classList.remove('border-sandstone/50', 'text-charcoal');
+          btn.classList.add('bg-terracotta', 'text-parchment', 'border-terracotta');
+          selectedTime = btn.dataset.time;
+          if (selectedDate) {
+            selectedDateDisplay.textContent = `${formatReadableDate(selectedDate)} • ${selectedTime}`;
+          }
+        });
+      });
+
+      renderCalendar();
+
+      // Booking Form Submission
+      const bookingForm = document.getElementById('booking-form');
+      const bookingConfirmation = document.getElementById('booking-confirmation');
+      const bookingConfirmText = document.getElementById('booking-confirm-text');
+      const bookingRefCode = document.getElementById('booking-ref-code');
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const guestName = document.getElementById('booking-name').value.trim();
+        const guests = document.getElementById('booking-guests').value;
+        const zone = document.getElementById('booking-zone').value;
+        const notes = document.getElementById('booking-notes').value.trim();
+
+        const randomRef = `#AND-${Math.floor(100 + Math.random() * 899)}`;
+        bookingRefCode.textContent = randomRef;
+        bookingConfirmText.innerHTML = `
+          Thank you, <strong>${guestName}</strong>! Your spot for <strong>${guests}</strong> in the <strong>${zone}</strong> is reserved on <strong>${formatReadableDate(selectedDate)}</strong> at <strong>${selectedTime}</strong>.
+          ${notes ? `<br><span class="text-xs text-charcoal/75">Pre-order note: ${notes}</span>` : ''}
+        `;
+
+        bookingConfirmation.classList.remove('hidden');
+        showToast('Table Pre-Booked!', `Reference ${randomRef} confirmed for ${formatReadableDate(selectedDate)}.`);
+      });
+
+      /* -----------------------------------------------------------
+       * 6. Interactive Suggestion Box (Community Pinboard)
+       * --------------------------------------------------------- */
+      const initialNotes = [
+        {
+          author: 'Rhea & Kabir',
+          category: 'Bake Wish',
+          message: 'Could you bake Pistachio Rose Croissants on Sunday mornings too? The cardamom knots were heavenly!',
+          color: 'bg-[#F6E3BA]',
+          tilt: 'note-tilt-1',
+          date: '2 days ago'
+        },
+        {
+          author: 'Devansh M.',
+          category: 'Cafe Love',
+          message: 'Sitting in the Rattan & Wood Patisserie Lounge with a cortado and Biscoff cheesecake felt like pure bliss!',
+          color: 'bg-[#D8E6DF]',
+          tilt: 'note-tilt-2',
+          date: '4 days ago'
+        },
+        {
+          author: 'Ananya S.',
+          category: 'Menu Idea',
+          message: 'A warm spiced apple & jaggery galette for winter evenings would pair wonderfully with your Kashmiri Kahwa!',
+          color: 'bg-[#F4D5C6]',
+          tilt: 'note-tilt-3',
+          date: '1 week ago'
+        },
+        {
+          author: 'Vikramaditya',
+          category: 'Book Tip',
+          message: 'Left a copy of "The Shadow Lines" by the sandstone hall—enjoy it with a slice of dark chocolate cake!',
+          color: 'bg-[#FFFDF7]',
+          tilt: 'note-tilt-4',
+          date: '1 week ago'
+        }
+      ];
+
+      const pinboardGrid = document.getElementById('pinboard-grid');
+      const notesCountBadge = document.getElementById('notes-count-badge');
+
+      function renderPinboard() {
+        notesCountBadge.textContent = `${initialNotes.length} Notes Pinned`;
+        pinboardGrid.innerHTML = initialNotes.map(note => `
+          <div class="${note.color} ${note.tilt} p-5 rounded-xl shadow-pin border border-charcoal/10 relative transition-transform hover:scale-[1.02]">
+            <!-- Brass Pushpin -->
+            <div class="w-3.5 h-3.5 rounded-full bg-terracotta border-2 border-sandstone shadow absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
+            
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal/60 mb-2">
+              <span>${note.category}</span>
+              <span>${note.date}</span>
+            </div>
+            <p class="font-serif text-lg leading-snug text-charcoal font-medium">
+              “${note.message}”
+            </p>
+            <p class="text-xs font-bold text-terracotta mt-3 text-right">
+              — ${note.author}
+            </p>
+          </div>
+        `).join('');
+      }
+
+      // Note Color Swatch Picker
+      let selectedNoteColor = 'bg-[#F6E3BA]';
+      document.querySelectorAll('.color-swatch').forEach(swatch => {
+        swatch.addEventListener('click', () => {
+          document.querySelectorAll('.color-swatch').forEach(s => {
+            s.classList.remove('border-charcoal');
+            s.classList.add('border-transparent');
+          });
+          swatch.classList.remove('border-transparent');
+          swatch.classList.add('border-charcoal');
+          selectedNoteColor = swatch.dataset.color;
+        });
+      });
+
+      // Suggestion Form Submission
+      const suggestionForm = document.getElementById('suggestion-form');
+      suggestionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('note-author').value.trim();
+        const category = document.getElementById('note-category').value;
+        const message = document.getElementById('note-message').value.trim();
+        const tilts = ['note-tilt-1', 'note-tilt-2', 'note-tilt-3', 'note-tilt-4'];
+        const randomTilt = tilts[Math.floor(Math.random() * tilts.length)];
+
+        initialNotes.unshift({
+          author,
+          category,
+          message,
+          color: selectedNoteColor,
+          tilt: randomTilt,
+          date: 'Just now'
+        });
+
+        renderPinboard();
+        suggestionForm.reset();
+        showToast('Note Pinned!', 'Thank you for sharing your idea on Ananda’s community pinboard.');
+      });
+
+      renderPinboard();
+    });
+  </script>
+</body>
+</html>
